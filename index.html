@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Letter</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playwrite+AU+TAS:wght@100..400&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="./assets/css/date.css" />
+  </head>
+  <body>
+    <audio id="song" autoplay="true" loop src="./assets/sounds/song.mp3"></audio>
+    <audio id="popsound" src="./assets/sounds/popsound.mp3"></audio>
+    <audio id="pageturnsound" src="./assets/sounds/pageturn.mp3"></audio>
+    <div id="hearts-container"></div>
+    <div id="background-bottom-left-decoration">
+      <img src="./assets/images/sleepingcat.gif"/>
+    </div>
+    <div id="envelope-container">
+      <img src="./assets/images/envelope.png" alt="Envelope" id="envelope" />
+      <p>Letter for You</p>
+    </div>
+    <div id="letter-container">
+      <div class="letter-window">
+        <div id="letter-content">
+          <div id="letter-body">
+            <div class="no-wrapper letter-dog-wrapper">
+              <img src="./assets/images/maltesedogcheerup.gif" class="dog" id="letter-dog" />
+            </div>
+            <h1 id="letter-title">Will you go on a date with me?</h1>
+            <div class="buttons" id="letter-buttons">
+              <div class="no-wrapper">
+                <button class="btn yes-btn">Yes ✨️</button>
+              </div>
+              <div class="no-wrapper">
+                <button class="btn no-btn">No 🥀</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="letter-window-steps">
+        <div class="no-wrapper">
+          <img src="./assets/images/malteseyay.gif" class="dog" id="letter-dog-2"/>
+        </div>
+        <h2 id="letter-title-steps">When will you be available ?</h2>
+        <div id="letter-window-steps-form">
+          <label for="fdate">Choose the date</label>
+          <input type="date" id="fdate" name="firstname" placeholder="Choose the date">
+          <label for="ftime">And time</label>
+          <div class="select-wrapper">
+            <select id="ftime" name="time" onfocus="this.size=6" onblur="this.size=1" onchange="this.size=1; this.blur();">
+              <option disabled="disabled">Click to see all the options</option>
+              <option value="10:00">10:00</option>
+              <option value="10:30">10:30</option>
+              <option value="11:00">11:00</option>
+              <option value="11:30">11:30</option>
+              <option value="12:00">12:00</option>
+              <option value="12:30">12:30</option>
+              <option value="13:00">13:00</option>
+              <option value="13:30">13:30</option>
+              <option value="14:00">14:00</option>
+              <option value="14:30">14:30</option>
+              <option value="15:00">15:00</option>
+              <option value="15:30">15:30</option>
+              <option value="16:00">16:00</option>
+              <option value="16:30">16:30</option>
+              <option value="17:00">17:00</option>
+              <option value="17:30">17:30</option>
+              <option value="18:00">18:00</option>
+              <option value="18:30">18:30</option>
+              <option value="19:00">19:00</option>
+              <option value="19:30">19:30</option>
+              <option value="20:00">20:00</option>
+              <option value="20:30">20:30</option>
+              <option value="21:00">21:00</option>
+              <option value="21:30">21:30</option>
+            </select>
+          </div>
+        </div>
+        <button id="next-arrow">→</button>
+
+        <div id="letter-window-steps-food">
+          <div class="food pasta" data-attribute="🍝 Pasta">
+            <span class="food-icon">🍝</span>
+            <span>Pasta</span>
+          </div>
+          <div class="food viet" data-attribute="🍜 Viet">
+            <span class="food-icon">🍜</span>
+            <span>Viet</span>
+          </div>
+          <div class="food korean" data-attribute="🍚 Korean">
+            <span class="food-icon">🍚</span>
+            <span>Korean</span>
+          </div>
+          <div class="food borgar" data-attribute="🍔 Borgar">
+            <span class="food-icon">🍔</span>
+            <span>Borgar</span>
+          </div>
+          <div class="food curry" data-attribute="🍛 Curry">
+            <span class="food-icon">🍛</span>
+            <span>Curry</span>
+          </div>
+          <div class="food steak" data-attribute="🥩 Steak">
+            <span class="food-icon">🥩</span>
+            <span>Steak</span>
+          </div>
+        </div>
+        <button id="next-arrow-2">→</button>
+
+        <div id="letter-window-steps-result">
+          <div id="topcornercat">
+            <img src="./assets/images/marked.jpg"/>
+          </div>
+          <div>
+            <img src="./assets/images/shiba-happy.gif"/>
+          </div>
+          <h2 id="letter-title-steps">Yay! Cya soon!</h2>
+          <hr>
+          <h3 id="resultDatetime"></h3>
+          <h3 id="resultFood"></h3>
+          <hr>
+          <h2 id="letter-title-steps" style="margin-bottom:0;">Bonus</h2>
+          <div id="gifts-wrapper">
+            <div class="gift-wrapper" data-id="1">
+              <img src="./assets/images/gift.gif"/>
+              <img src="./assets/images/rewardlight.gif"/>
+              <img src="https://cdn-icons-png.flaticon.com/512/5861/5861152.png"/>
+            </div>
+            <div class="gift-wrapper" data-id="2">
+              <img src="./assets/images/gift.gif"/>
+              <img src="./assets/images/rewardlight.gif"/>
+              <img src="https://cdn-icons-png.flaticon.com/512/9997/9997724.png"/>
+            </div>
+            <div class="gift-wrapper" data-id="3">
+              <img src="./assets/images/gift.gif"/>
+              <img src="./assets/images/rewardlight.gif"/>
+              <img src="https://cdn-icons-png.flaticon.com/512/16150/16150685.png"/>
+            </div>
+          </div>
+          <div class="bottom-text-fixed-wrapper">
+            <p class="bottom-text-fixed">Made with ❤️ by J</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@tsparticles/confetti@3.0.3/tsparticles.confetti.bundle.min.js"></script>
+    <script src="./assets/js/script.js"></script>
+  </body>
+</html>
