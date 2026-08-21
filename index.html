@@ -11,12 +11,48 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="./assets/css/date.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Icons" rel="stylesheet">
   </head>
   <body>
     <audio id="song" autoplay="true" loop src="./assets/sounds/song.mp3"></audio>
     <audio id="popsound" src="./assets/sounds/popsound.mp3"></audio>
     <audio id="pageturnsound" src="./assets/sounds/pageturn.mp3"></audio>
     <div id="hearts-container"></div>
+    <div class="music-player">
+      <div class="wrapper">
+        <div class="top-bar">
+          <i class="material-icons">expand_more</i>
+          <span>Now Playing</span>
+          <i class="material-icons">more_horiz</i>
+        </div>
+        <div class="img-area">
+          <img src="" alt="">
+        </div>
+        <div class="song-details">
+          <p class="name">Laufey - From The Start</p>
+          <p class="artist">Laufey</p>
+        </div>
+        <div class="progress-area">
+          <div class="progress-bar">
+            <span></span>
+          </div>
+          <div class="timer">
+            <span class="current">0:20</span>
+            <span class="current">3:20</span>
+          </div>
+        </div>
+        <div class="controls">
+          <i id="repeat-plist" class="material-icons">repeat</i>
+          <i id="prev" class="material-icons">skip_previous</i>
+          <div class="play-pause">
+            <i class="material-icons">play_arrow</i>
+          </div>
+          <i id="next" class="material-icons">skip_next</i>
+          <i id="more-music" class="material-icons">queue_music</i>
+        </div>
+      </div>
+    </div>
+
     <div id="background-bottom-left-decoration">
       <img src="./assets/images/sleepingcat.gif"/>
     </div>
@@ -45,7 +81,7 @@
       </div>
 
       <div id="letter-window-steps">
-        <div class="no-wrapper">
+        <div class="no-wrapper" style="overflow: auto;">
           <img src="./assets/images/malteseyay.gif" class="dog" id="letter-dog-2"/>
         </div>
         <h2 id="letter-title-steps">When will you be available ?</h2>
@@ -85,30 +121,30 @@
         </div>
         <button id="next-arrow">→</button>
 
-        <div id="letter-window-steps-food">
-          <div class="food pasta" data-attribute="🍝 Pasta">
-            <span class="food-icon">🍝</span>
-            <span>Pasta</span>
+        <div id="letter-window-steps-activity">
+          <div class="activity activity-restaurant" data-attribute="🍽️ Restaurant">
+            <span class="activity-icon">🍽️</span>
+            <span>Restaurant</span>
           </div>
-          <div class="food viet" data-attribute="🍜 Viet">
-            <span class="food-icon">🍜</span>
-            <span>Viet</span>
+          <div class="activity activity-coffee-shop" data-attribute="☕ Coffee Shop">
+            <span class="activity-icon">☕</span>
+            <span>Coffee Shop</span>
           </div>
-          <div class="food korean" data-attribute="🍚 Korean">
-            <span class="food-icon">🍚</span>
-            <span>Korean</span>
+          <div class="activity activity-video-game" data-attribute="🎮 Video Game">
+            <span class="activity-icon">🎮</span>
+            <span>Video Game</span>
           </div>
-          <div class="food borgar" data-attribute="🍔 Borgar">
-            <span class="food-icon">🍔</span>
-            <span>Borgar</span>
+          <div class="activity activity-cinema" data-attribute="🎦 Cinema">
+            <span class="activity-icon">🎦</span>
+            <span>Cinema</span>
           </div>
-          <div class="food curry" data-attribute="🍛 Curry">
-            <span class="food-icon">🍛</span>
-            <span>Curry</span>
+          <div class="activity activity-watch" data-attribute="📺 Watch Anime/Krama">
+            <span class="activity-icon">📺</span>
+            <span>Watch Anime/Kdrama</span>
           </div>
-          <div class="food steak" data-attribute="🥩 Steak">
-            <span class="food-icon">🥩</span>
-            <span>Steak</span>
+          <div class="activity activity-steak" data-attribute="🍨 Ice Cream Night Walking">
+            <span class="activity-icon">🍨</span>
+            <span>Ice Cream Night Walking</span>
           </div>
         </div>
         <button id="next-arrow-2">→</button>
@@ -117,34 +153,34 @@
           <div id="topcornercat">
             <img src="./assets/images/marked.jpg"/>
           </div>
-          <div>
+          <div id="shibahappyimg">
             <img src="./assets/images/shiba-happy.gif"/>
           </div>
           <h2 id="letter-title-steps">Yay! Cya soon!</h2>
           <hr>
           <h3 id="resultDatetime"></h3>
-          <h3 id="resultFood"></h3>
+          <h3 id="resultactivity"></h3>
           <hr>
           <h2 id="letter-title-steps" style="margin-bottom:0;">Bonus</h2>
           <div id="gifts-wrapper">
             <div class="gift-wrapper" data-id="1">
               <img src="./assets/images/gift.gif"/>
               <img src="./assets/images/rewardlight.gif"/>
-              <img src="https://cdn-icons-png.flaticon.com/512/5861/5861152.png"/>
+              <img src="https://cdn-icons-png.flaticon.com/512/4670/4670043.png"/>
             </div>
             <div class="gift-wrapper" data-id="2">
               <img src="./assets/images/gift.gif"/>
               <img src="./assets/images/rewardlight.gif"/>
-              <img src="https://cdn-icons-png.flaticon.com/512/9997/9997724.png"/>
+              <img src="https://cdn-icons-png.flaticon.com/512/16900/16900923.png"/>
             </div>
             <div class="gift-wrapper" data-id="3">
               <img src="./assets/images/gift.gif"/>
               <img src="./assets/images/rewardlight.gif"/>
-              <img src="https://cdn-icons-png.flaticon.com/512/16150/16150685.png"/>
+              <img src="https://cdn-icons-png.flaticon.com/512/12044/12044465.png"/>
             </div>
           </div>
           <div class="bottom-text-fixed-wrapper">
-            <p class="bottom-text-fixed">Made with ❤️ by J</p>
+            <p class="bottom-text-fixed">Made with ❤️ by Jimin-seoh</p>
           </div>
         </div>
       </div>

@@ -5,15 +5,15 @@ const noBtn = document.querySelector(".no-btn");
 const yesBtn = document.querySelector(".yes-btn");
 const letterWindowSteps = document.getElementById("letter-window-steps");
 const letterWindowStepsForm = document.getElementById("letter-window-steps-form");
-const letterWindowStepsFood = document.getElementById("letter-window-steps-food");
+const letterWindowStepsactivity = document.getElementById("letter-window-steps-activity");
 const letterWindowStepsResult = document.getElementById("letter-window-steps-result");
 const letterTitleSteps = document.getElementById("letter-title-steps");
 const nextArrow = document.getElementById("next-arrow");
 const nextArrow2 = document.getElementById("next-arrow-2");
 const noWrapper = document.querySelector(".no-wrapper");
-const foodSelect = document.querySelectorAll(".food");
+const activitySelect = document.querySelectorAll(".activity");
 const resultDatetime = document.getElementById("resultDatetime");
-const resultFood = document.getElementById("resultFood");
+const resultactivity = document.getElementById("resultactivity");
 
 const title = document.getElementById("letter-title");
 const dogImg = document.getElementById("letter-dog");
@@ -30,7 +30,7 @@ pageturnsound.volume=0.15;
 
 let time = "";
 let date = "";
-let food = "";
+let activity = "";
 
 envelope.addEventListener("click", () => {
     envelope.style.display = "none";
@@ -44,23 +44,23 @@ envelope.addEventListener("click", () => {
 nextArrow.addEventListener("click", () => {
     dogImg2.src = "./assets/images/dogeat.gif"
     nextArrow2.style.display = "block";
-    letterWindowStepsFood.style.display = "grid";
+    letterWindowStepsactivity.style.display = "grid";
     letterWindowStepsForm.style.display = "none";
-    letterTitleSteps.textContent = "What would you like to eat ?"
+    letterTitleSteps.textContent = "What would you like to do ?"
     nextArrow.style.display = "none";
     popsound.play();
     let time = 0;
-    foodSelect.forEach(item => {
+    activitySelect.forEach(item => {
         const element = item;
         setTimeout(() => {
             element.style.transform = "scale(1)";
         }, time);
         item.addEventListener("click", function () {
-            foodSelect.forEach(el => {
+            activitySelect.forEach(el => {
                 el.classList.remove("selected");
             });
             this.classList.add("selected");
-            food = this.getAttribute("data-attribute");
+            activity = this.getAttribute("data-attribute");
         });
         time += 100;
     });
@@ -69,7 +69,7 @@ nextArrow.addEventListener("click", () => {
 nextArrow2.addEventListener("click", () => {
     dogImg2.style.display = "none";
     popsound.play();
-    letterWindowStepsFood.style.display = "none";
+    letterWindowStepsactivity.style.display = "none";
     letterWindowStepsResult.style.display = "flex";
     letterTitleSteps.style.display = "none";
     const date = document.getElementById("fdate").value; // ex: 2026-06-22
@@ -85,7 +85,7 @@ nextArrow2.addEventListener("click", () => {
         minute: "2-digit"
     });
     resultDatetime.textContent = "Date and time - " + formattedDate + " " + formattedTime;
-    resultFood.textContent = "Let's grab some " + food;
+    resultactivity.textContent = "Let's do " + activity;
     nextArrow2.style.display = "none";
 });
 
