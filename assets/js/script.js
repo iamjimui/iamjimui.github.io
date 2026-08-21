@@ -38,6 +38,11 @@ playSongButton.addEventListener("click", (e) => {
     song.play();
 });
 
+playSongButton.addEventListener("touchend", (e) => {
+    song.loop = true;
+    song.play();
+});
+
 envelope.addEventListener("click", () => {
     envelope.style.display = "none";
     letter.style.display = "flex";
