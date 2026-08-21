@@ -1,4 +1,5 @@
 const envelope = document.getElementById("envelope-container");
+const playSongButton = document.getElementById("play-button");
 const letterWindow = document.querySelector(".letter-window");
 const letter = document.getElementById("letter-container");
 const noBtn = document.querySelector(".no-btn");
@@ -31,6 +32,11 @@ pageturnsound.volume=0.15;
 let time = "";
 let date = "";
 let activity = "";
+
+playSongButton.addEventListener("click", (e) => {
+    song.loop = true;
+    song.play();
+});
 
 envelope.addEventListener("click", () => {
     envelope.style.display = "none";
