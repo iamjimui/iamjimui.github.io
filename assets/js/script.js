@@ -33,7 +33,7 @@ let time = "";
 let date = "";
 let activity = "";
 
-playSongButton.addEventListener("click", (e) => {
+/* playSongButton.addEventListener("click", (e) => {
     song.loop = true;
     song.play();
 });
@@ -41,9 +41,11 @@ playSongButton.addEventListener("click", (e) => {
 playSongButton.addEventListener("touchend", (e) => {
     song.loop = true;
     song.play();
-});
+}); */
 
 envelope.addEventListener("click", () => {
+    song.loop = true;
+    song.play();
     envelope.style.display = "none";
     letter.style.display = "flex";
     pageturnsound.play();
